@@ -1,3 +1,5 @@
 Hello, world!
 [Image: picture.jpg]
 This is a document editor.
+Added later
+[Video: reel.mp4]
