@@ -21,8 +21,10 @@ const a=new Logger() //first instance created
 
 
 const b=new Logger()
+const c=new Logger()
 a.log('first')
+c.log('third')
 
 console.log(b.logs)
 
-console.log(a === b)
+console.log(a === b && c===a)
