@@ -138,3 +138,21 @@ class Tomato{
 const app = new Tomato();
 app.checkout(user1, "Delivery", new UpiPayment());
 app.checkout(user1, "Pickup", new CardPayment()); 
+
+//Delivery Order logic
+class DeliveryOrder extends Order{
+    constructor(id,user){
+      super(id,user,'Delivery')
+      this.address=user.address
+    }
+}
+
+class PickupOrder extends Order{
+    constructor(id,user,restaurant){
+        super(id,user,'Pickup')
+        this.restaurant=restaurant
+    }
+}
+
+console.log(new DeliveryOrder("o1", user1));
+console.log(new PickupOrder("o2", user1, restaurant1));
