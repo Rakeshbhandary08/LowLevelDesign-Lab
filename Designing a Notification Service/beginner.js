@@ -40,38 +40,54 @@ class SMSChannel extends NotificationChannel{
     }
 }
 
+class WhatsappChannel extends NotificationChannel{
+    send(notification){
+        console.log(`Whatsapp send to ${notification.recipient}, with title ${notification.title},- ${notification.message}`)
+    }
+}
+
 
 //Notification service
 class NotificationService{
-    constructor(repository){
-        this.repository=repository
+    constructor(repo){
+        this.repo=repo
         this.channel=[]
     }
     addChannel(channel){
         this.channel.push(channel)
     }
 
-    sendNotification(){
-        for(let notification of this.repository){
-            for(let channel of this.channel){
-                channel.send(notification)
-            }
+    sendNotification(notification){
+        repo.save(notification)
+        for(let channel of this.channel){
+             channel.send(notification)
         }
     }
 }
 
 
+
+
+
 let notification1=new Notification('rakesh9298@gmail.com','Application','Hello Dear team')
-let notification2=new Notification('mahesh2026@gmail.com','Urgent Delivery','Hello do the delivery urgently')
+//let notification2=new Notification('mahesh2026@gmail.com','Urgent Delivery','Hello do the delivery urgently')
 //new NotificationChannel().send()
 let repo=new NotificationRepository()
-repo.save(notification1)
-repo.save(notification2)
 
-let service=new NotificationService(repo.getAll())
+let service=new NotificationService(repo)
 
 //Add channle
 service.addChannel(new EmailChannel())
 service.addChannel(new SMSChannel())
+service.addChannel(new WhatsappChannel())
 
-service.sendNotification()
+service.sendNotification(notification1)
+
+console.log("--- Sending 2nd notification ---");
+let notification2 = new Notification('rakesh9298@gmail.com', 'Interview', 'You are shortlisted!');
+
+service.sendNotification(notification2);
+
+
+//Need to know all the notifications that has been sent
+console.log("LOGS OF MESSAGE",repo.getAll())
