@@ -21,6 +21,8 @@ printReport(new ColorPrinter());  // crashes
 
 //Return should be same too
 
+
+
 class UserRepository {
   findById(id) {
     return { id, name: "Rahul" };        // always an object
