@@ -227,7 +227,7 @@ let engine = new NotificationEngine();
 //engine.addChannel(new EmailChannel())  //DIP VIOLATION
 //engine.addChannel(ChannelFactory.create("EMAIL"));
 
-let userChannels = ["EMAIL", "SMS", "FAX"];
+let userChannels = ["EMAIL", "Sms", "FAX"];
 for(let channel of userChannels){
     try{
         engine.addChannel(ChannelFactory.Create(channel))
